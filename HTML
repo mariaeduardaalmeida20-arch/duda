@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroFuturo - Tecnologia e Inteligência para o Agronegócio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           VARIÁVEIS DE DESIGN (Identidade Tech e Agronômica)
+           ========================================================================== */
+        :root {
+            --agro-principal: #00875A;
+            --agro-escuro: #004D34;
+            --ouro-safra: #D4AF37;
+            --azul-tech: #0056B3;
+            --texto-corpo: #2D312E;
+            --fundo-pagina: #F4F7F5;
+            --branco: #FFFFFF;
+            --sombra-suave: rgba(0, 135, 90, 0.06);
+        }
+
+        /* ==========================================================================
+           RESETS E CONFIGURAÇÕES GERAIS
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--fundo-pagina);
+            color: var(--texto-corpo);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==========================================================================
+           HEADER / NAVEGAÇÃO
+           ========================================================================== */
+        .header-principal {
+            background-color: var(--branco);
+            box-shadow: 0 2px 15px var(--sombra-suave);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo strong span {
+            color: var(--agro-principal);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--texto-corpo);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: var(--agro-principal);
+            outline: 2px solid var(--agro-principal);
+            outline-offset: 4px;
+        }
+
+        /* ==========================================================================
+           HERO SECTION (Apresentação)
+           ========================================================================== */
+        .hero-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #E6F4EA 0%, #D2EBD9 100%);
+            text-align: center;
+        }
+
+        .hero-conteudo h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--agro-escuro);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero-conteudo .destaque {
+            color: var(--agro-principal);
+        }
+
+        .hero-conteudo p {
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: 0 auto 35px auto;
+            color: #4A524D;
+        }
+
+        .btn-principal {
+            display: inline-block;
+            background-color: var(--agro-principal);
+            color: var(--branco);
+            padding: 14px 35px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.2s ease;
+        }
+
+        .btn-principal:hover {
+            background-color: var(--agro-escuro);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           SOLUÇÕES (Grid Responsivo)
+           ========================================================================== */
+        .solucoes-section {
+            padding: 90px 0;
+        }
+
+        .secao-titulo {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .secao-titulo h2 {
+            font-size: 2.4rem;
+            color: var(--agro-escuro);
+            margin-bottom: 12px;
+        }
+
+        .secao-titulo p {
+            color: #616B64;
+            font-size: 1.1rem;
+        }
+
+        .grid-solucoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card-solucao {
+            background-color: var(--branco);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border-top: 4px solid var(--agro-principal);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-solucao:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 87, 90, 0.1);
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            background-color: #E6F4EA;
+            color: var(--agro-principal);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-solucao h3 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            color: var(--agro-escuro);
+        }
+
+        .card-detalhes {
+            font-size: 0.95rem;
+            color: #555F58;
+            margin-bottom: 20px;
+        }
+
+        .card-retorno {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ouro-safra);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ==========================================================================
+           FOOTER
+           ========================================================================== */
+        .footer-principal {
+            background-color: var(--agro-escuro);
+            color: #9EC0B4;
+            padding: 45px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-conteudo p:first-child {
+            margin-bottom: 10px;
+            color: var(--branco);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-principal">
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon">🚜</span>
+                <strong>Agro<span>Futuro</span></strong>
+            </div>
+            <nav aria-label="Navegação principal">
+                <ul class="nav-links">
+                    <li><a href="#tecnologia">Tecnologia</a></li>
+                    <li><a href="#solucoes">Nossas Soluções</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="tecnologia" class="hero-section">
+            <div class="container hero-conteudo">
+                <h1>Máxima produtividade com a precisão do <span class="destaque">campo digital</span>.</h1>
+                <p>Integramos sensores IoT, inteligência artificial e dados climáticos para transformar sua lavoura. Decisões baseadas em dados para otimizar insumos, prever safras e multiplicar resultados.</p>
+                <a href="#solucoes" class="btn-principal">Ver Soluções Tecnológicas</a>
+            </div>
+        </section>
+
+        <section id="solucoes" class="solucoes-section">
+            <div class="container">
+                <div class="secao-titulo">
+                    <h2>Soluções de Inteligência Agronômica</h2>
+                    <p>Sistemas modulares projetados para grandes e médios produtores agrícolas.</p>
+                </div>
+               
+                <div class="grid-solucoes" id="vitrine-solucoes">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-principal">
+        <div class="container footer-conteudo">
+            <p>&copy; 2026 AgroFuturo - Sistemas de Precisão S.A.</p>
+            <p>Conectando eficiência operacional, rentabilidade econômica e segurança alimentar.</p>
+        </div>
+    </footer>
+
+    <script>
+        const solucoesAgro = [
+            {
+                id: 1,
+                titulo: "Telemetria e IoT de Solo",
+                categoria: "Monitoramento",
+                detalhes: "Sensores subterrâneos integrados que medem umidade, condutividade e níveis de nitrogênio em tempo real via satélite.",
+                retorno: "Até 25% economia de água"
+            },
+            {
+                id: 2,
+                titulo: "Análise de Safra por Drones",
+                categoria: "Sensoriamento",
+                detalhes: "Mapeamento aéreo multiespectral para detecção precoce de pragas, falhas de plantio e estresse hídrico na plantação.",
+                retorno: "Redução de 15% em defensivos"
+            },
+            {
+                id: 3,
+                titulo: "Previsão Climática Preditiva",
+                categoria: "Inteligência Artificial",
+                detalhes: "Algoritmos avançados cruzando dados históricos e meteorológicos locais para indicar janelas ideais de plantio e colheita.",
+                retorno: "Mitigação de riscos em 40%"
+            },
+            {
+                id: 4,
+                titulo: "Gestão de Frota Automatizada",
+                categoria: "Automação",
+                detalhes: "Roteirização inteligente e acompanhamento do rendimento operacional de colheitadeiras e tratores para evitar sobreposição.",
+                retorno: "12% economia de combustível"
+            }
+        ];
+
+        function inicializarPainel() {
+            const containerSolucoes = document.getElementById('vitrine-solucoes');
+
+            if (!containerSolucoes) return;
+
+            const htmlSolucoes = solucoesAgro.map(solucao => {
+                return `
+                    <article class="card-solucao">
+                        <div>
+                            <span class="card-tag">${solucao.categoria}</span>
+                            <h3>${solucao.titulo}</h3>
+                            <p class="card-detalhes">${solucao.detalhes}</p>
+                        </div>
+                        <div class="card-retorno">
+                            <span>📈 ROI:</span> <strong>${solucao.retorno}</strong>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            containerSolucoes.innerHTML = htmlSolucoes;
+        }
+
+        document.addEventListener('DOMContentLoaded', inicializarPainel);
+    </script>
+</body>
+</html>
